@@ -73,6 +73,29 @@ describe('resume parsing', () => {
     const { sections } = parseResume(SAMPLE_RESUME);
     expect(sections).toEqual(['education', 'experience', 'projects', 'skills']);
   });
+  it.each([
+    'Licenses & Certifications',
+    'Licences and Certifications',
+    'Professional Certifications',
+  ])('recognizes %s as a certifications heading', (heading) => {
+    const { sections, lines } = parseResume(`Experience\nFrontend engineer\n${heading}:\nCloud Practitioner`);
+    expect(sections).toEqual(['experience', 'certifications']);
+    expect(lines.at(-1)).toMatchObject({ text: 'Cloud Practitioner', section: 'certifications' });
+  });
+
+  it.each(['Publications', 'Selected Publications', 'Research', 'Research & Publications'])(
+    'recognizes %s without consuming research roles or publication titles',
+    (heading) => {
+      const { sections, lines } = parseResume(`Experience\nResearch Assistant\n${heading}:\nResearch Methods in Computing\nSkills\nTypeScript`);
+      expect(sections).toEqual(['experience', 'publications', 'skills']);
+      expect(lines.map(({ text, section }) => [text, section])).toEqual([
+        ['Research Assistant', 'experience'],
+        ['Research Methods in Computing', 'publications'],
+        ['TypeScript', 'skills'],
+      ]);
+    },
+  );
+
   it('glues wrapped PDF lines back onto their bullet', () => {
     const { lines } = parseResume('Experience\n- Built a thing that\nsaved 10 hours a week');
     expect(lines[0].text).toBe('Built a thing that saved 10 hours a week');

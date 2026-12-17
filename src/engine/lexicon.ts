@@ -70,6 +70,7 @@ export type SectionKey =
   | 'skills'
   | 'projects'
   | 'certifications'
+  | 'publications'
   | 'achievements'
   | 'leadership';
 
@@ -79,7 +80,8 @@ export const SECTION_HEADERS: Record<SectionKey, RegExp> = {
   education: /^(education|academic (background|qualifications)|academics)\b/i,
   skills: /^((technical|core|key)\s+)?(skills|technologies|tech stack|tools( (and|&) technologies)?|competencies)\b/i,
   projects: /^((academic|personal|selected|key)\s+)?projects\b/i,
-  certifications: /^(certifications?|licenses?|courses|coursework)\b/i,
+  certifications: /^(?:(certifications?|licenses?|courses|coursework)\b|(?:professional certifications?|licences?(?:\s*(?:&|and)\s*certifications?)?)$)/i,
+  publications: /^(?:(?:selected\s+)?publications?|research(?:\s*(?:&|and)\s*publications?)?)$/i,
   achievements: /^(achievements|awards|honors|honours|accomplishments)\b/i,
   leadership: /^(leadership|activities|extracurricular|volunteer(ing)?|positions of responsibility)\b/i,
 };
